@@ -63,7 +63,7 @@ github.com/example/lib v1.2.3/go.mod h1:def456...
   "dependencies": {
     "example-lib": {
       "version": "1.2.3",
-      "resolved": "https://registry.npmjs.org/example-lib/-/example-lib-1.2.3.tgz",
+      "resolved": "https://registry.example.com/example-lib/-/example-lib-1.2.3.tgz",
       "integrity": "sha512-abc123..."
     }
   }
@@ -92,7 +92,7 @@ example-lib:example-lib:1.2.3
 [[package]]
 name = "example-lib"
 version = "1.2.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
+source = "registry+https://registry.example.com/index"
 checksum = "abc123..."
 ```
 

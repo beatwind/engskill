@@ -36,7 +36,7 @@ def test_idor():
 
 def test_path_traversal():
     with pytest.raises(Rejected):
-        read_file("../../etc/passwd")  # 路径穿越
+        read_file("../../sensitive/target")  # 路径穿越
 ```
 
 ## 6. 动态抓包

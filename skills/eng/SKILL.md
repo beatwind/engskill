@@ -1,6 +1,6 @@
 ---
 name: eng
-description: 通用工程学科技能入口（自动路由）。当你关心"如何把某件事做对"——工程原则、架构与模块化、接口契约、数据与状态、并发与性能、可靠性容错、可观测性、配置与开关、重构、依赖管理、测试验证、安全、交付发布——先调用本技能，AI 会判断学科并加载对应 eng-* 子技能。触发词：工程原则、架构、模块化、接口/契约、数据/状态、并发/性能、凭据轮换、缓存校验、断点续传、可靠性/重试/幂等、可观测/日志/指标、配置/开关、三态更新、重构、依赖/版本、测试/验证、测试替身、共享向量、安全、撤销/CSP、交付/发布、部署就绪。
+description: 通用工程学科技能入口（自动路由）。当你关心"如何把某件事做对"——工程原则、架构与模块化、接口契约、数据与状态、并发与性能、可靠性容错、可观测性、配置与开关、重构、依赖管理、测试验证、安全、交付发布——先调用本技能，AI 会判断学科并加载对应 eng-* 子技能。触发词：工程原则、架构、模块化、接口/契约、数据/状态、并发/性能、凭据轮换、缓存校验、断点续传、可靠性/重试/幂等、可观测/日志/指标、配置/开关、三态更新、重构、依赖/版本、测试/验证、测试替身、共享向量、安全、撤销/CSP、交付/发布、部署就绪、覆盖率幻觉、黄金集为空、批处理续跑、随包配置、产物与源不一致、UI 线程亲和、表格公式注入。
 ---
 
 # eng：通用工程学科技能入口（路由器）
@@ -40,6 +40,12 @@ description: 通用工程学科技能入口（自动路由）。当你关心"如
 | 测试 / 单测 / 变异验证 / 测试替身 / 共享向量 / 契约/集成/端到端 / CI 门禁 / 验证可信吗 | `eng-testing` | `eng-design` |
 | 安全 / 威胁建模 / 注入 / 越权 / IDOR / 撤销 / 代理头 / CSP / 凭据 / 审计 / 事件响应 | `eng-security` | `eng-design`/`eng-data` |
 | 构建 / 产物 / 版本 / 发布 / 灰度 / 回滚 / 部署就绪 / 升级钩子 / 变更记录 | `eng-delivery` | `eng-testing` |
+| 覆盖率很高但现场仍错 / 黄金集为空 / 回归是否真守住 | `eng-testing` | `eng-principles` |
+| 批处理 / 批量导入 / 断点续跑 / partial / interrupted / 批次卡住 | `eng-reliability` | `eng-data` |
+| 桌面/单机 / 打包后配置或模型不对 / 产物与源不一致 | `eng-delivery` | `eng-config` |
+| 多继承 / 门面拆分 / 公开导入路径 / MRO / 兼容导出 | `eng-architecture` | `eng-refactor` |
+| 导出 CSV/Excel / 公式注入 / 不可信文件解析 | `eng-security` | `eng-data` |
+| 管线每段耗时 / 成功但结果为空 / 基线无效 | `eng-observability` | `eng-concurrency` |
 
 ## 常见工程情境配方
 
@@ -59,6 +65,22 @@ description: 通用工程学科技能入口（自动路由）。当你关心"如
 | 断点续传/范围读 | `eng-data` → `eng-reliability` → `eng-testing` |
 | 发布/升级验证 | `eng-delivery` → `eng-security` → `eng-testing` |
 | 收紧 CSP/内联脚本 | `eng-security` → `eng-delivery` → `eng-testing` |
+| 批量导入/批处理/续跑 | `eng-data` → `eng-reliability` → `eng-concurrency` → `eng-observability` |
+| 桌面/单机整包交付 | `eng-delivery` → `eng-config` → `eng-deps` → `eng-testing` |
+| 覆盖率高但交付前集中出缺陷 | `eng-testing` → `eng-principles` → `eng-observability` |
+| 拆分大文件/门面/多继承 | `eng-refactor` → `eng-architecture` → `eng-testing` |
+| 迁移只建表未接线 | `eng-data` → `eng-reliability` → `eng-testing` |
+| 导出报表/公式注入 | `eng-security` → `eng-data` → `eng-testing` |
+
+## 三类"假完成"（先分诊再看细节）
+
+| 用户看到的现象 | 最可能的假完成 | 先加载 |
+|---|---|---|
+| 文档/进度写"已落地"，实际功能不对 | 把"仅文档/仅建表/未接线"当成"已验证" | `eng-principles` → `eng-delivery` |
+| 测试全绿、覆盖率很高，现场仍出错 | 测试只执行不断言，或基线为空/常红用例被忽略 | `eng-testing` → `eng-observability` |
+| 配置改了/包重建了，行为仍是旧的 | 读的是产物旧副本，或产物与源不一致 | `eng-config` → `eng-delivery` |
+
+分诊后再进对应学科；三类都指向同一条底线：**证据要来自运行时事实，不是阶段产物。**
 
 ## 与 `dev` 的关系
 
@@ -70,6 +92,7 @@ description: 通用工程学科技能入口（自动路由）。当你关心"如
 ## 检查清单
 
 - [ ] 已判定工程学科并选定 1–3 个
+- [ ] 若是"文档说已做/测试全绿/配置改了没生效"，已先按三类假完成分诊
 - [ ] 已用 `skill` 工具**实际加载**了选中学科
 - [ ] 没有一次性加载全部
 - [ ] 学科边界不清时先 `eng-principles`
